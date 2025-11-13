@@ -86,12 +86,18 @@ Create `plugins/[PluginName]/CMakeLists.txt` with:
 ```cmake
 cmake_minimum_required(VERSION 3.15)
 
-# Plugin formats: VST3, AU, Standalone
+# Plugin formats: VST3 + AU (macOS) or VST3 only (Linux) + Standalone
+if(APPLE)
+    set(PLUGIN_FORMATS VST3 AU Standalone)
+else()
+    set(PLUGIN_FORMATS VST3 Standalone)
+endif()
+
 juce_add_plugin([PluginName]
     COMPANY_NAME "YourCompany"
     PLUGIN_MANUFACTURER_CODE Manu
     PLUGIN_CODE Plug
-    FORMATS VST3 AU Standalone
+    FORMATS ${PLUGIN_FORMATS}
     PRODUCT_NAME "[Plugin Name]"
 )
 
@@ -163,7 +169,7 @@ target_compile_definitions([PluginName]
 - Use JUCE 8 compatible configuration
 - Include all standard audio modules including juce_gui_extra (required for WebBrowserComponent)
 - WebView configuration commented out (gui-agent will uncomment if WebView UI is used)
-- Generate VST3, AU, and Standalone formats
+- Conditionally generate formats based on platform: VST3+AU+Standalone on macOS, VST3+Standalone on Linux (AU is Apple-only)
 
 ### 3. Create Source/PluginProcessor.h
 
