@@ -76,12 +76,12 @@ An AI-assisted JUCE plugin development system that enables conversational creati
 
 **Phases:**
 1. Pre-flight validation (check paths, files, permissions)
-2. Parallel build (VST3 + AU simultaneously)
+2. Parallel build (VST3 + AU on macOS, VST3 only on Linux)
 3. Extract PRODUCT_NAME from CMakeLists.txt
 4. Remove old versions from system folders
 5. Install new versions
-6. Clear DAW caches (Ableton, Logic, Reaper)
-7. Verification (size, permissions, signatures)
+6. Clear DAW caches (macOS: Ableton/Logic, Linux: Bitwig/Ardour/REAPER)
+7. Verification (size, permissions, timestamps)
 
 **Logs:** `logs/[PluginName]/build_TIMESTAMP.log`
 
@@ -382,20 +382,42 @@ Before any modification:
 
 ## Installation Locations
 
-**VST3:** `~/Library/Audio/Plug-Ins/VST3/[PluginName].vst3`
-**AU:** `~/Library/Audio/Plug-Ins/Components/[PluginName].component`
-**Standalone:** `plugins/[PluginName]/build/[PluginName]_artefacts/Release/Standalone/[PluginName].app`
+**macOS:**
+- VST3: `~/Library/Audio/Plug-Ins/VST3/[PluginName].vst3`
+- AU: `~/Library/Audio/Plug-Ins/Components/[PluginName].component`
+- Standalone: `plugins/[PluginName]/build/[PluginName]_artefacts/Release/Standalone/[PluginName].app`
+
+**Linux:**
+- VST3: `~/.vst3/[PluginName].vst3`
+- Standalone: `plugins/[PluginName]/build/[PluginName]_artefacts/Release/Standalone/[PluginName]`
+
+**Note:** AU (Audio Unit) format is macOS-exclusive. Linux builds include VST3 and Standalone only.
 
 ## System Requirements
 
-**Platform:** macOS 13+ (Sonoma recommended)
+**Platforms:**
+- macOS 13+ (Sonoma recommended)
+- Linux (Ubuntu 22.04+, Debian-based distros)
+
 **Dependencies:**
+
+**macOS:**
 - Xcode Command Line Tools
 - JUCE 8.0.0+
 - CMake 3.15+
 - Python 3.8+
-- pluginval (optional, for automated validation)
+- pluginval (optional)
 - Git
+
+**Linux:**
+- build-essential (GCC/G++)
+- JUCE 8.0.0+
+- CMake 3.15+
+- Python 3.8+
+- ninja-build
+- pluginval (optional)
+- Git
+- JUCE system libraries: webkit2gtk-4.0, libasound2-dev, libfreetype6-dev, libx11-dev, libxrandr-dev, libgl1-mesa-dev, libjack-jackd2-dev
 
 **Validated/Installed via:** `/setup` command
 
